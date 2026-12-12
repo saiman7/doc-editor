@@ -1,3 +1,6 @@
+@import "../styles/_variables.scss";
+@import "../styles/_keyframe-animations.scss";
+
 @import "tailwindcss";
 
 :root {
@@ -23,4 +26,74 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+/* Force readable dark text inside the white paper canvas regardless of OS dark mode */
+.ProseMirror,
+.tiptap {
+  color: #111827;
+  caret-color: #111827;
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+.ProseMirror:focus,
+.tiptap:focus {
+  outline: none;
+}
+
+.ProseMirror h1,
+.tiptap h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.ProseMirror h2,
+.tiptap h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.ProseMirror p,
+.tiptap p {
+  margin: 0.5rem 0;
+  color: #111827;
+}
+
+.ProseMirror ul,
+.tiptap ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+  color: #111827;
+}
+
+.ProseMirror ol,
+.tiptap ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+  color: #111827;
+}
+
+.ProseMirror strong,
+.tiptap strong {
+  font-weight: 700;
+}
+
+.ProseMirror em,
+.tiptap em {
+  font-style: italic;
+}
+
+.ProseMirror u,
+.tiptap u {
+  text-decoration: underline;
 }
