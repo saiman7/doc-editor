@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { FileText, LayoutGrid, Plus } from 'lucide-react'
+import { FileText, LayoutGrid } from 'lucide-react'
 import { createClient } from '@/utils/supabase/server'
-import { createDocument } from '@/app/actions/documents'
 import { ImportFileButton } from '@/components/import-file-button'
+import { NewDocumentButton } from '@/components/new-document-button'
 import { UserMenu } from '@/components/user-menu'
 
 export async function Navbar() {
@@ -40,21 +40,7 @@ export async function Navbar() {
                 {/* Right: Import, New Document & Avatar Dropdown */}
                 <div className="flex items-center gap-3">
                     <ImportFileButton />
-
-                    <form
-                        action={async () => {
-                            'use server'
-                            await createDocument()
-                        }}
-                    >
-                        <button
-                            type="submit"
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-blue-700"
-                        >
-                            <Plus className="h-4 w-4" />
-                            New Document
-                        </button>
-                    </form>
+                    <NewDocumentButton />
 
                     <div className="mx-1 h-5 w-px bg-gray-200" />
 
