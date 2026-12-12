@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import { DocumentEditor } from '@/components/document-editor'
+import { PageLoader } from '@/components/loading'
 
 export default function DocumentPage({
     params,
@@ -9,9 +10,11 @@ export default function DocumentPage({
     params: Promise<{ id: string }>
 }) {
     return (
-        <Suspense fallback={<div className="p-8 text-sm text-gray-500">Loading document...</div>}>
-            <DocumentLoader params={params} />
-        </Suspense>
+        <div className="min-h-screen bg-white text-gray-900">
+            <Suspense fallback={<PageLoader message="Loading document..." />}>
+                <DocumentLoader params={params} />
+            </Suspense>
+        </div>
     )
 }
 

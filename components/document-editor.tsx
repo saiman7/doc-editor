@@ -117,14 +117,14 @@ export function DocumentEditor({ doc, isOwner, shares }: DocProps) {
     )
 
     return (
-        <div className="min-h-screen bg-gray-100 pb-16">
+        <div className="min-h-screen bg-white pb-16 text-gray-900">
             {/* Top Header */}
-            <header className="sticky top-0 z-10 border-b bg-white px-6 py-3 shadow-sm">
-                <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
-                    <div className="flex flex-1 items-center gap-3">
+            <header className="sticky top-0 z-10 border-b border-gray-200 bg-white">
+                <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
                         <Link
                             href="/"
-                            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                            className="shrink-0 rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
                             title="Back to dashboard"
                         >
                             <ArrowLeft className="h-5 w-5" />
@@ -135,16 +135,17 @@ export function DocumentEditor({ doc, isOwner, shares }: DocProps) {
                             value={title}
                             onChange={(e) => handleTitleChange(e.target.value)}
                             placeholder="Document Title"
-                            className="w-full max-w-md rounded border border-transparent px-2 py-1 text-lg font-semibold text-gray-900 hover:border-gray-300 focus:border-blue-500 focus:outline-none"
+                            style={{ width: `${Math.max((title || 'Document Title').length + 2, 16)}ch` }}
+                            className="max-w-md min-w-[140px] rounded border border-transparent bg-transparent px-2 py-1 text-lg font-semibold text-gray-900 hover:border-gray-300 focus:border-blue-500 focus:outline-none"
                         />
 
-                        <span className="shrink-0 rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                        <span className="shrink-0 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
                             {isOwner ? 'Owner' : `Shared by ${doc.owner_email}`}
                         </span>
                     </div>
 
                     {/* Save Status, Share Button & Manual Save */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-3">
                         <span className="flex items-center gap-1.5 text-xs text-gray-500">
                             {status === 'saving' && (
                                 <>
@@ -167,7 +168,7 @@ export function DocumentEditor({ doc, isOwner, shares }: DocProps) {
                         <button
                             type="button"
                             onClick={() => triggerSave(latestTitleRef.current, latestContentRef.current)}
-                            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
+                            className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700"
                         >
                             Save
                         </button>
@@ -176,10 +177,10 @@ export function DocumentEditor({ doc, isOwner, shares }: DocProps) {
             </header>
 
             {/* Editor Container */}
-            <main className="mx-auto mt-8 max-w-4xl px-4">
-                <div className="rounded-xl border bg-white shadow-sm">
+            <main className="mx-auto mt-8 max-w-4xl px-6">
+                <div className="rounded-xl border border-gray-200 bg-white">
                     {/* Formatting Toolbar */}
-                    <div className="flex flex-wrap items-center gap-1 rounded-t-xl border-b bg-gray-50 px-4 py-2">
+                    <div className="flex flex-wrap items-center gap-1 rounded-t-xl border-b border-gray-200 bg-white px-4 py-2">
                         <ToolbarButton
                             label="Bold"
                             active={editor.isActive('bold')}
@@ -204,7 +205,7 @@ export function DocumentEditor({ doc, isOwner, shares }: DocProps) {
                             <UnderlineIcon className="h-4 w-4" />
                         </ToolbarButton>
 
-                        <div className="mx-1 h-5 w-px bg-gray-300" />
+                        <div className="mx-1 h-5 w-px bg-gray-200" />
 
                         <ToolbarButton
                             label="Heading 1"
@@ -222,7 +223,7 @@ export function DocumentEditor({ doc, isOwner, shares }: DocProps) {
                             <Heading2 className="h-4 w-4" />
                         </ToolbarButton>
 
-                        <div className="mx-1 h-5 w-px bg-gray-300" />
+                        <div className="mx-1 h-5 w-px bg-gray-200" />
 
                         <ToolbarButton
                             label="Bullet List"
